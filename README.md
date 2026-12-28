@@ -186,12 +186,6 @@ python -m locust -f load-testing/locust_test.py
 
 The script will prompt for a Bearer token. Obtain one via the Swagger UI on the `user` service (`http://localhost:8090/swagger-ui.html`) using the authorization code flow.
 
-## Demonstration
-
-Video showcasing the application can be found at: https://www.dropbox.com/scl/fi/wq536dzvii0eg57m3cl2b/showcase.mp4?rlkey=amn5jn6unhm9o0g04np97z0k0&st=g0awq9rc&dl=0
-
-The project presentation slides are available at [docs/presentation.pdf](docs/presentation.pdf).
-
 ## AI Assistance
 
 Parts of this project were developed with the help of AI coding assistants (Claude). All generated code was reviewed and integrated by the team.
