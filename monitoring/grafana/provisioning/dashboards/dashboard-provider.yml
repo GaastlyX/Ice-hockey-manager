@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Ice Hockey Manager
+    orgId: 1
+    folder: Ice Hockey Manager
+    type: file
+    disableDeletion: false
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

@@ -1,0 +1,25 @@
+# Maven build artifacts
+**/target/
+
+# IDE files
+.idea/
+*.iml
+
+# Git metadata
+.git/
+.gitignore
+.gitattributes
+
+# Maven wrapper
+.mvn/
+mvnw
+mvnw.cmd
+
+# CI/CD
+.gitlab-ci.yml
+
+# Documentation
+README.md
+
+# Docker
+.dockerignore

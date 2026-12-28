@@ -1,0 +1,36 @@
+image: eclipse-temurin:25
+
+cache:
+  key:
+    files:
+      - pom.xml
+  paths:
+    - .m2/repository
+  when: always
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  tags:
+    - shared-fi
+  script:
+    - ./mvnw clean install $MAVEN_CLI_OPTS -Dmaven.test.skip=true
+test:
+  stage: test
+  tags:
+    - shared-fi
+  script:
+    - ./mvnw verify $MAVEN_CLI_OPTS
+  artifacts:
+    reports:
+      junit:
+        - "**/target/surefire-reports/*.xml"
+        - "**/target/failsafe-reports/*.xml"
+    expire_in: 10 minutes

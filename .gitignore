@@ -1,0 +1,67 @@
+# ======================
+# Maven
+# ======================
+
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ======================
+# Logs
+# ======================
+
+*.log
+logs/
+
+# ======================
+# OS files
+# ======================
+
+.DS_Store
+Thumbs.db
+
+# ======================
+# IDE - IntelliJ
+# ======================
+
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ======================
+# IDE - VSCode
+# ======================
+
+.vscode/
+
+# ======================
+# Environment files
+# ======================
+
+.env
+.env.*
+
+# ======================
+# Spring Boot
+# ======================
+
+application-local.yml
+application-local.properties
+
+# ======================
+# Testcontainers
+# ======================
+
+.testcontainers.properties
+
+# ======================
+# Coverage tools
+# ======================
+
+coverage/
+jacoco.exec
+
+.m2/
+__pycache__/

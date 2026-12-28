@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: user
+
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:8090
+        client:
+          hockey-ui:
+            require-authorization-consent: false
+            require-proof-key: true
+            registration:
+              client-id: hockey-ui
+              client-authentication-methods:
+                - none
+              authorization-grant-types:
+                - authorization_code
+                - refresh_token
+              redirect-uris:
+                - http://localhost:8090/swagger-ui/oauth2-redirect.html
+                - http://localhost:8080/swagger-ui/oauth2-redirect.html
+                - http://localhost:8082/swagger-ui/oauth2-redirect.html
+                - http://localhost:8083/swagger-ui/oauth2-redirect.html
+              scopes:
+                - openid
+                - profile
+                - test_read
+                - test_write
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/userdb
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    oauth:
+      client-id: hockey-ui
+      use-pkce-with-authorization-code-grant: true
+      scopes: openid profile test_read test_write
+
+app:
+  jwt:
+    jwk-set-uri: http://localhost:8090/oauth2/jwks
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('hooks',{}\\), indent=2\\)\\)\")",
+      "Bash(./mvnw -pl core verify)",
+      "Bash(xargs ls -la)",
+      "Bash(./mvnw -pl history test -Dtest=PlayerMatchHistoryFacadeTest)",
+      "Bash(mvn dependency:tree -pl user -q)",
+      "Bash(mvn dependency:tree -pl user)",
+      "Bash(jar tf *)",
+      "Bash(jar xf *)",
+      "Bash(javap -c org/springframework/boot/autoconfigure/liquibase/LiquibaseAutoConfiguration.class)",
+      "Bash(jar xOf ~/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/4.0.5/spring-boot-autoconfigure-4.0.5.jar META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports)",
+      "Bash(jar xOf *)",
+      "Read(//tmp/**)",
+      "Bash(rm -rf META-INF)",
+      "Bash(javap -p org/springframework/boot/security/oauth2/server/authorization/autoconfigure/servlet/OAuth2AuthorizationServerAutoConfiguration.class)",
+      "Bash(xargs cat)",
+      "Bash(mvn clean *)"
+    ]
+  }
+}

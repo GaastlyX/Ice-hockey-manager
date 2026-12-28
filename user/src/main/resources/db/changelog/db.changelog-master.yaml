@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-schema
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/001-schema.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 002-seed
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/002-seed.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 003-schema-refactor
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/003-schema-refactor.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 004-muni-sub-refactor
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/004-muni-sub-refactor.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 005-revert-to-auth-server
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/005-revert-to-auth-server.sql
+            relativeToChangelogFile: true

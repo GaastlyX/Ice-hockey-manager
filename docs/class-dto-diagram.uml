@@ -1,0 +1,88 @@
+@startuml Ice_Hockey_DTOs
+
+class UserDto {
+    -UUID id
+    -String username
+    -String email
+    -UserRole role
+}
+
+class TeamDto {
+    -UUID id
+    -String name
+    -UUID managerId
+    -Long leagueId
+    -long budget
+}
+
+class PlayerDto {
+    -UUID id
+    -String name
+    -String nationality
+    -Position position
+    -int age
+    -int shootingAccuracy
+    -int speed
+    -int endurance
+    -int defensiveAbility
+    -int currentForm
+    -int salary
+    -double overallRating
+}
+
+class MatchDto {
+    -UUID id
+    -UUID homeTeamId
+    -UUID awayTeamId
+    -Integer homeTeamScore
+    -Integer awayTeamScore
+    -OffsetDateTime matchDateTime
+    -Long leagueId
+    -MatchEndingType matchEndingType
+}
+
+class LeagueStandingDto {
+    -UUID teamId
+    -String teamName
+    -int position
+    -int wins
+    -int losses
+    -int points
+    -int goalsFor
+}
+
+class PlayerMatchRecordDto {
+    -UUID id
+    -UUID playerId
+    -UUID teamId
+    -UUID matchId
+    -int goals
+    -int assists
+    -OffsetDateTime playedAt
+}
+
+class TeamMatchRecordDto {
+    -UUID id
+    -UUID teamId
+    -UUID opponentId
+    -Long leagueId
+    -UUID matchId
+    -int goalsScored
+    -int goalsConceded
+    -MatchResult result
+    -boolean wasHome
+    -OffsetDateTime playedAt
+}
+
+TeamDto --> UserDto : managed by
+MatchDto --> TeamDto : homeTeamId
+MatchDto --> TeamDto : awayTeamId
+LeagueStandingDto --> TeamDto : teamId
+PlayerMatchRecordDto --> PlayerDto : playerId
+PlayerMatchRecordDto --> TeamDto : teamId
+PlayerMatchRecordDto --> MatchDto : matchId
+TeamMatchRecordDto --> TeamDto : teamId
+TeamMatchRecordDto --> TeamDto : opponentId
+TeamMatchRecordDto --> MatchDto : matchId
+
+@enduml

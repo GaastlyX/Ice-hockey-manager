@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-schema
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/001-schema.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 002-seed
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/002-seed.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 003-league-participation
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/003-league-participation.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 004-player-match-history
+      author: dev
+      changes:
+        - sqlFile:
+            path: changes/004-player-match-history.sql
+            relativeToChangelogFile: true

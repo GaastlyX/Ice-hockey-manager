@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: history
+
+  artemis:
+    mode: native
+    broker-url: tcp://artemis:61616
+    user: artemis
+    password: artemis
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/historydb
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    jwk-set-uri: http://user:8080/oauth2/jwks
+  auth-server-issuer: http://localhost:8090
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    oauth:
+      client-id: hockey-ui
+      use-pkce-with-authorization-code-grant: true
+      scopes: openid profile test_read test_write
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
